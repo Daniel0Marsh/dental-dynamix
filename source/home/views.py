@@ -10,6 +10,7 @@ from .models import HomePage, LegalPage
 from campaign.models import CampaignPage
 from partners.models import PartnerProduct
 from branding.models import Branding
+from blog.models import BlogPost
 
 
 @method_decorator(never_cache, name="dispatch")
@@ -45,6 +46,10 @@ class HomePageView(TemplateView):
             "home": home_page,
             "featured_products": featured_products,
             "campaign": CampaignPage.objects.first(),
+            "latest_blog_posts": (
+                BlogPost.objects.filter(published=True)
+                .order_by("-created_at", "-pk")[:3]
+            ),
         })
 
         return context
