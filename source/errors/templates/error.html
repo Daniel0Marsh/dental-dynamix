@@ -54,9 +54,17 @@
 <div class="d-flex justify-content-center align-items-center" style="min-height: 90vh;">
     <div class="error-card">
         <div class="error-code">{{ status_code }}</div>
-        <div class="error-message">
-            Oops! Something went wrong.
-        </div>
+            <h1 class="error-message">
+                {% if status_code == 404 %}
+                    This page could not be found.
+                {% elif status_code == 403 %}
+                    You don’t have permission to view this page.
+                {% elif status_code == 400 %}
+                    We couldn’t process your request.
+                {% else %}
+                    We couldn’t load this page. Please try again later.
+                {% endif %}
+            </h1>
         <a href="{% url 'home' %}" class="btn btn-primary btn-home">
             Return to Home
         </a>
