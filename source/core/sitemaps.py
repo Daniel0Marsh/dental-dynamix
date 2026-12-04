@@ -14,6 +14,7 @@ class StaticViewSitemap(Sitemap):
             "about",
             "services",
             "it_support",
+            "remote_support",
             "contact",
             "campaign",
             "terms_and_conditions",
