@@ -9,4 +9,5 @@ urlpatterns = [
         views.remote_support,
         name="remote_support",
     ),
+    path("favicon.ico", views.favicon, name="favicon"),
 ]

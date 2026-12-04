@@ -86,10 +86,9 @@
     </script>
 
     <!-- Favicon -->
-    <link
-        rel="icon"
-        type="image/x-icon"
-        href="{{ branding.favicon.url }}">
+    {% if branding.favicon %}
+        <link rel="icon" type="image/x-icon" href="{% url 'favicon' %}">
+    {% endif %}
 
     <!-- Bootstrap CSS -->
     <link
