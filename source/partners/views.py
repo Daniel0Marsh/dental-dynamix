@@ -44,6 +44,19 @@ def _get_product_catalogue(request, partner=None):
     if partner:
         products = products.filter(partner=partner)
 
+    # PARTNER FILTER
+    if partner:
+        products = products.filter(partner=partner)
+
+    available_categories = set()
+    available_conditions = set()
+
+    for category, condition in products.order_by().values_list(
+        "category", "condition"
+    ).distinct():
+        available_categories.add(category)
+        available_conditions.add(condition)
+
     # SEARCH
     query = request.GET.get("q", "").strip()
 
@@ -83,11 +96,15 @@ def _get_product_catalogue(request, partner=None):
 
     # CATEGORY CHOICES: matches the original template
     categories = [
-        {
-            "slug": slug,
-            "name": name,
-        }
+        {"slug": slug, "name": name}
         for slug, name in PartnerProduct.CATEGORY_CHOICES
+        if slug in available_categories
+    ]
+
+    product_condition_choices = [
+        (value, label)
+        for value, label in PartnerProduct.CONDITION_CHOICES
+        if value in available_conditions
     ]
 
     # PARTNERS
@@ -100,7 +117,7 @@ def _get_product_catalogue(request, partner=None):
     return {
         "products": products,
         "categories": categories,
-        "product_condition_choices": PartnerProduct.CONDITION_CHOICES,
+        "product_condition_choices": product_condition_choices,
         "partners": partners,
         "query": query,
         "selected_category": category_slug,
