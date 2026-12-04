@@ -1,4 +1,5 @@
 from django.urls import path
+from django.views.generic import RedirectView
 
 from . import views
 
@@ -9,7 +10,11 @@ app_name = "partners"
 urlpatterns = [
     path(
         "",
-        views.partner_list,
+        RedirectView.as_view(
+            pattern_name="partners:products",
+            permanent=True,
+            query_string=True,
+        ),
         name="list",
     ),
 

@@ -17,7 +17,6 @@ class StaticViewSitemap(Sitemap):
             "contact",
             "campaign",
             "terms_and_conditions",
-            "partners:list",
             "partners:products",
             "blog",
         ]
